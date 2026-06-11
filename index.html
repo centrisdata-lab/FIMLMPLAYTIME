@@ -355,6 +355,39 @@
     font-weight: 600;
     font-size: 1rem;
   }
+
+  /* Idea sub-tabs */
+  .idea-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .idea-btn {
+    background: #eef3fb;
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .idea-btn:hover {
+    background: #dde7f7;
+  }
+  .idea-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .idea-content {
+    display: none;
+  }
+  .idea-content.active {
+    display: block;
+  }
 </style>
 </head>
 <body>
@@ -584,7 +617,7 @@
     Concepto general de campaña: <em>"Los sueños también enseñan"</em>.
   </div>
 
-  <!-- REEL 1 -->
+  <!-- REEL 1 - SELECTOR DE IDEAS -->
   <section class="card">
     <div class="card-header" onclick="toggleCard(this)">
       <span>🎬 REEL 1 — "Hoy se cumple un sueño"</span>
@@ -594,91 +627,171 @@
     <div class="card-body">
 
       <div class="reel-block">
-        <h3>Concepto</h3>
+        <h3>Concepto general</h3>
         <p>Para muchos niños, ir a un parque de diversiones es un sueño lejano. Hoy ese sueño se cumple gracias a
         la alianza FIMLM x City Park. El reel debe mostrar: <strong>el anhelo</strong>, <strong>la integración familiar</strong>
         y <strong>el amor expresado por primera vez</strong> (taller de cartas).</p>
       </div>
 
-      <div class="reel-block hook-highlight">
-        <h3>🪝 HOOK SELECCIONADO (0-2 seg) — "La pregunta sin responder"</h3>
-        <p><strong>Idea:</strong> Un papá mira directo a cámara, plano cerrado (primer plano real, sin pendón, formato
-        informal), y dice con expresión genuina de sorpresa/emoción:</p>
-        <p class="dialogue">Papá: "Mi hijo me preguntó algo hoy que me dejó sin palabras..."</p>
-        <p>Se corta la frase ABRUPTAMENTE — antes de que termine de hablar — justo en "sin palabras". Corte seco
-        (sin transición suave) a la siguiente escena. El espectador se queda con la pregunta:
-        <em>¿qué le preguntó el hijo?</em> y necesita seguir viendo para descubrirlo.</p>
-        <p><strong>Cómo grabarlo mañana:</strong></p>
-        <ul class="note-list">
-          <li>Buscar este momento al FINAL del taller de cartas o justo después (cuando el papá está más receptivo y la emoción es reciente)</li>
-          <li>Plano cerrado, formato vertical, micrófono en mano, fondo simple (no necesita pendón en este plano)</li>
-          <li>Pedirle al papá que cuente algo que su hijo le dijo o preguntó en la carta — que sea real, no actuado</li>
-          <li>Grabar la frase completa varias veces / con varios papás distintos para tener opciones en edición</li>
-          <li>Importante: en edición, el corte debe sentirse "brusco" a propósito — no usar fade ni transición suave</li>
-        </ul>
+      <div class="idea-tabs">
+        <button class="idea-btn active" onclick="showIdea('idea1', this)">Idea 1 de Reel</button>
+        <button class="idea-btn" onclick="showIdea('idea2', this)">Idea 2 de Reel</button>
       </div>
 
-      <div class="reel-block">
-        <h3>Guion / estructura sugerida (escena por escena)</h3>
-        <ol class="script-list">
-          <li>
-            <strong>HOOK (0-2 seg)</strong><br>
-            Papá en primer plano: <span class="dialogue">"Mi hijo me preguntó algo hoy que me dejó sin palabras..."</span><br>
-            Corte seco antes de terminar la frase.
-          </li>
-          <li>
-            <strong>REVELACIÓN — LA CARTA (2-8 seg)</strong><br>
-            Corte directo al niño leyendo o entregando su carta en el taller (primer plano de la carta, manos, rostro del niño).<br>
-            Aquí se "responde" visualmente la pregunta del hook: lo que el niño escribió/preguntó está en esa carta.<br>
-            Texto en pantalla sugerido: <em>"Antes de la diversión, un espacio para decir lo que el corazón guarda."</em>
-          </li>
-          <li>
-            <strong>REACCIONES DEL TALLER (8-13 seg)</strong><br>
-            Reacciones del papá/familia al escuchar la carta: silencios, miradas profundas, abrazos, lágrimas o sonrisas.<br>
-            Si se logra, incluir un fragmento muy corto (2-3 seg) del momento grupal "Gracias profesora María Luisa".
-          </li>
-          <li>
-            <strong>EL ANHELO / LLEGADA — flashback narrativo (13-17 seg)</strong><br>
-            Montaje rápido de la llegada de la mañana: familias entrando, rostros de curiosidad/emoción, detalles de manos y miradas.<br>
-            Texto en pantalla: <em>"Para muchos niños, este momento es un sueño que esperaron por años."</em>
-          </li>
-          <li>
-            <strong>LA DIVERSIÓN / EL PARQUE (17-26 seg)</strong><br>
-            Montaje dinámico de juegos: primer contacto, reacciones (risas, sorpresa, miedo), frases espontáneas
-            como "¡Nunca había subido a esto!" o "Mira, mamá".<br>
-            Incluir tomas de integración familiar: padres participando o animando a sus hijos.
-          </li>
-          <li>
-            <strong>TESTIMONIO CORTO (26-28 seg)</strong><br>
-            Un fragmento de 2-3 segundos de un niño o padre respondiendo:
-            <em>"¿Qué se lleva de este día?"</em> o <em>"¿Qué cambió hoy en su familia?"</em>
-          </li>
-          <li>
-            <strong>CIERRE / GANCHO PARA REEL 2 (28-30 seg)</strong><br>
-            Dos niños conversando al final del día:<br>
-            <span class="dialogue">Niño 1: "¡Amigoooooo, qué bonita experiencia!"</span><br>
-            <span class="dialogue">Niño 2: "¡Siiii! Y mira lo que nos llegó..."</span><br>
-            El segundo niño muestra una caja/sobre cerrado y dice:<br>
-            <span class="dialogue">Niño 2: "Porque esta historia no termina aquí... la diversión continuará."</span><br>
-            Acercar la caja/sobre a la cámara hasta tapar completamente el lente. Fin del video (pantalla negra).
-          </li>
-        </ol>
-      </div>
+      <!-- IDEA 1 -->
+      <div id="idea-idea1" class="idea-content active">
 
-      <div class="reel-block">
-        <h3>Tomas imprescindibles para armar este reel</h3>
-        <ul class="note-list">
-          <li>★ HOOK: papá en primer plano diciendo la frase incompleta sobre la pregunta de su hijo (varias tomas/papás)</li>
-          <li>Niño leyendo/entregando su carta (primer plano de la carta y del rostro)</li>
-          <li>Reacciones del taller: silencios, miradas, abrazos, lágrimas o sonrisas</li>
-          <li>Fragmento del momento grupal "Gracias profesora María Luisa"</li>
-          <li>Llegada de familias (planos generales y detalles: manos, miradas, abrazos)</li>
-          <li>Montaje de juegos: reacciones espontáneas, frases tipo "Mira, mamá"</li>
-          <li>Padres e hijos compartiendo en el parque (integración familiar)</li>
-          <li>Testimonio final de niño/padre: "¿Qué se llevan de este día?"</li>
-          <li>Escena de cierre con 2 niños y la caja/sobre sorpresa (gancho para Reel 2) — coordinar con 2 niños dispuestos a actuar esta mini-escena al final del evento</li>
-        </ul>
-      </div>
+        <div class="reel-block hook-highlight">
+          <h3>🪝 HOOK (0-3 seg) — Pregunta directa / "Sueño cumplido"</h3>
+          <p><strong>Opción A:</strong> Niño emocionado mirando el parque desde la entrada, voz en off o texto en pantalla:</p>
+          <p class="dialogue">"Hoy voy a vivir algo que nunca había vivido..."</p>
+          <p><strong>Opción B (hook de pregunta):</strong> Acercarse a 2-3 niños en la fila/entrada y preguntar a cada uno,
+          en corte rápido:</p>
+          <p class="dialogue">"¿Cuál es el juego que más te gustaría probar?"</p>
+          <p>— captar respuestas rápidas y espontáneas, una tras otra.</p>
+        </div>
+
+        <div class="reel-block">
+          <h3>Guion / estructura sugerida (escena por escena)</h3>
+          <ol class="script-list">
+            <li>
+              <strong>HOOK (0-3 seg)</strong><br>
+              Opción A o B (ver arriba).
+            </li>
+            <li>
+              <strong>EL ANHELO / LLEGADA (3-8 seg)</strong><br>
+              Montaje rápido: familias llegando, rostros de curiosidad/emoción, padres acompañando, detalles de manos y miradas.<br>
+              Texto en pantalla sugerido: <em>"Para muchos niños, este momento es un sueño que esperaron por años."</em>
+            </li>
+            <li>
+              <strong>EL TALLER - CARTAS DE AMOR (8-15 seg)</strong><br>
+              Mostrar brevemente: niños escribiendo cartas, momento en que se leen, reacciones (abrazos, lágrimas).<br>
+              Si se logra, incluir un fragmento muy corto (2-3 seg) del momento grupal "Gracias profesora María Luisa".<br>
+              Texto en pantalla: <em>"Antes de la diversión, un espacio para decir lo que el corazón guarda."</em>
+            </li>
+            <li>
+              <strong>LA DIVERSIÓN / EL PARQUE (15-25 seg)</strong><br>
+              Montaje dinámico de juegos: primer contacto, reacciones (risas, sorpresa, miedo), frases espontáneas
+              como "¡Nunca había subido a esto!" o "Mira, mamá".<br>
+              Incluir tomas de integración familiar: padres participando o animando a sus hijos.
+            </li>
+            <li>
+              <strong>TESTIMONIO CORTO (25-28 seg)</strong><br>
+              Un fragmento de 2-3 segundos de un niño o padre respondiendo:
+              <em>"¿Qué se lleva de este día?"</em> o <em>"¿Qué cambió hoy en su familia?"</em>
+            </li>
+            <li>
+              <strong>CIERRE / GANCHO PARA REEL 2 (28-30 seg)</strong><br>
+              Dos niños conversando al final del día:<br>
+              <span class="dialogue">Niño 1: "¡Amigoooooo, qué bonita experiencia!"</span><br>
+              <span class="dialogue">Niño 2: "¡Siiii! Y mira lo que nos llegó..."</span><br>
+              El segundo niño muestra una caja/sobre cerrado y dice:<br>
+              <span class="dialogue">Niño 2: "Porque esta historia no termina aquí... la diversión continuará."</span><br>
+              Acercar la caja/sobre a la cámara hasta tapar completamente el lente. Fin del video (pantalla negra).
+            </li>
+          </ol>
+        </div>
+
+        <div class="reel-block">
+          <h3>Tomas imprescindibles para armar este reel</h3>
+          <ul class="note-list">
+            <li>Llegada de familias (planos generales y detalles: manos, miradas, abrazos)</li>
+            <li>Entrevista corta a 1-2 niños en la entrada: "¿Es tu primera vez aquí? ¿Qué es lo que más te emociona?"</li>
+            <li>Taller de cartas: niños escribiendo, lectura de cartas, reacciones</li>
+            <li>Fragmento del momento grupal "Gracias profesora María Luisa"</li>
+            <li>Montaje de juegos: reacciones espontáneas, frases tipo "Mira, mamá"</li>
+            <li>Padres e hijos compartiendo en el parque (integración familiar)</li>
+            <li>Testimonio final de niño/padre: "¿Qué se llevan de este día?"</li>
+            <li>Escena de cierre con 2 niños y la caja/sobre sorpresa (gancho para Reel 2) — coordinar con 2 niños dispuestos a actuar esta mini-escena al final del evento</li>
+          </ul>
+        </div>
+
+      </div> <!-- end idea1 -->
+
+      <!-- IDEA 2 -->
+      <div id="idea-idea2" class="idea-content">
+
+        <div class="reel-block hook-highlight">
+          <h3>🪝 HOOK (0-2 seg) — "La pregunta sin responder"</h3>
+          <p><strong>Idea:</strong> Un papá mira directo a cámara, plano cerrado (primer plano real, sin pendón, formato
+          informal), y dice con expresión genuina de sorpresa/emoción:</p>
+          <p class="dialogue">Papá: "Mi hijo me preguntó algo hoy que me dejó sin palabras..."</p>
+          <p>Se corta la frase ABRUPTAMENTE — antes de que termine de hablar — justo en "sin palabras". Corte seco
+          (sin transición suave) a la siguiente escena. El espectador se queda con la pregunta:
+          <em>¿qué le preguntó el hijo?</em> y necesita seguir viendo para descubrirlo.</p>
+          <p><strong>Cómo grabarlo mañana:</strong></p>
+          <ul class="note-list">
+            <li>Buscar este momento al FINAL del taller de cartas o justo después (cuando el papá está más receptivo y la emoción es reciente)</li>
+            <li>Plano cerrado, formato vertical, micrófono en mano, fondo simple (no necesita pendón en este plano)</li>
+            <li>Pedirle al papá que cuente algo que su hijo le dijo o preguntó en la carta — que sea real, no actuado</li>
+            <li>Grabar la frase completa varias veces / con varios papás distintos para tener opciones en edición</li>
+            <li>Importante: en edición, el corte debe sentirse "brusco" a propósito — no usar fade ni transición suave</li>
+          </ul>
+        </div>
+
+        <div class="reel-block">
+          <h3>Guion / estructura sugerida (escena por escena)</h3>
+          <ol class="script-list">
+            <li>
+              <strong>HOOK (0-2 seg)</strong><br>
+              Papá en primer plano: <span class="dialogue">"Mi hijo me preguntó algo hoy que me dejó sin palabras..."</span><br>
+              Corte seco antes de terminar la frase.
+            </li>
+            <li>
+              <strong>REVELACIÓN — LA CARTA (2-8 seg)</strong><br>
+              Corte directo al niño leyendo o entregando su carta en el taller (primer plano de la carta, manos, rostro del niño).<br>
+              Aquí se "responde" visualmente la pregunta del hook: lo que el niño escribió/preguntó está en esa carta.<br>
+              Texto en pantalla sugerido: <em>"Antes de la diversión, un espacio para decir lo que el corazón guarda."</em>
+            </li>
+            <li>
+              <strong>REACCIONES DEL TALLER (8-13 seg)</strong><br>
+              Reacciones del papá/familia al escuchar la carta: silencios, miradas profundas, abrazos, lágrimas o sonrisas.<br>
+              Si se logra, incluir un fragmento muy corto (2-3 seg) del momento grupal "Gracias profesora María Luisa".
+            </li>
+            <li>
+              <strong>EL ANHELO / LLEGADA — flashback narrativo (13-17 seg)</strong><br>
+              Montaje rápido de la llegada de la mañana: familias entrando, rostros de curiosidad/emoción, detalles de manos y miradas.<br>
+              Texto en pantalla: <em>"Para muchos niños, este momento es un sueño que esperaron por años."</em>
+            </li>
+            <li>
+              <strong>LA DIVERSIÓN / EL PARQUE (17-26 seg)</strong><br>
+              Montaje dinámico de juegos: primer contacto, reacciones (risas, sorpresa, miedo), frases espontáneas
+              como "¡Nunca había subido a esto!" o "Mira, mamá".<br>
+              Incluir tomas de integración familiar: padres participando o animando a sus hijos.
+            </li>
+            <li>
+              <strong>TESTIMONIO CORTO (26-28 seg)</strong><br>
+              Un fragmento de 2-3 segundos de un niño o padre respondiendo:
+              <em>"¿Qué se lleva de este día?"</em> o <em>"¿Qué cambió hoy en su familia?"</em>
+            </li>
+            <li>
+              <strong>CIERRE / GANCHO PARA REEL 2 (28-30 seg)</strong><br>
+              Dos niños conversando al final del día:<br>
+              <span class="dialogue">Niño 1: "¡Amigoooooo, qué bonita experiencia!"</span><br>
+              <span class="dialogue">Niño 2: "¡Siiii! Y mira lo que nos llegó..."</span><br>
+              El segundo niño muestra una caja/sobre cerrado y dice:<br>
+              <span class="dialogue">Niño 2: "Porque esta historia no termina aquí... la diversión continuará."</span><br>
+              Acercar la caja/sobre a la cámara hasta tapar completamente el lente. Fin del video (pantalla negra).
+            </li>
+          </ol>
+        </div>
+
+        <div class="reel-block">
+          <h3>Tomas imprescindibles para armar este reel</h3>
+          <ul class="note-list">
+            <li>★ HOOK: papá en primer plano diciendo la frase incompleta sobre la pregunta de su hijo (varias tomas/papás)</li>
+            <li>Niño leyendo/entregando su carta (primer plano de la carta y del rostro)</li>
+            <li>Reacciones del taller: silencios, miradas, abrazos, lágrimas o sonrisas</li>
+            <li>Fragmento del momento grupal "Gracias profesora María Luisa"</li>
+            <li>Llegada de familias (planos generales y detalles: manos, miradas, abrazos)</li>
+            <li>Montaje de juegos: reacciones espontáneas, frases tipo "Mira, mamá"</li>
+            <li>Padres e hijos compartiendo en el parque (integración familiar)</li>
+            <li>Testimonio final de niño/padre: "¿Qué se llevan de este día?"</li>
+            <li>Escena de cierre con 2 niños y la caja/sobre sorpresa (gancho para Reel 2) — coordinar con 2 niños dispuestos a actuar esta mini-escena al final del evento</li>
+          </ul>
+        </div>
+
+      </div> <!-- end idea2 -->
 
     </div>
   </section>
@@ -815,6 +928,14 @@
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function showIdea(name, btn) {
+    const container = btn.closest('.card-body');
+    container.querySelectorAll('.idea-content').forEach(el => el.classList.remove('active'));
+    container.querySelector('#idea-' + name).classList.add('active');
+    container.querySelectorAll('.idea-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
 
