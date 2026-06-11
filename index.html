@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Cubrimiento - Play Time FIMLM x City Park</title>
+<style>
+  :root {
+    --primary: #1a3c6e;
+    --accent: #ff6b35;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --done: #4caf50;
+    --border: #e0e4ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 0 0 60px 0;
+    color: #2b2b2b;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #2f5fa8);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.5rem;
+  }
+  header p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+  .progress-wrap {
+    max-width: 900px;
+    margin: 16px auto 0 auto;
+    padding: 0 20px;
+  }
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    height: 14px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--accent);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    text-align: right;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+  .priority-banner {
+    background: #fff3e0;
+    border-left: 5px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+  .priority-banner strong { color: var(--accent); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    margin-left: 8px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--border);
+  }
+  .block {
+    position: relative;
+    margin-bottom: 22px;
+    padding-left: 50px;
+  }
+  .block::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 18px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 4px solid var(--bg);
+    z-index: 1;
+  }
+  .block.priority-block::before {
+    background: var(--accent);
+  }
+  .time-tag {
+    position: absolute;
+    left: -8px;
+    top: -10px;
+    background: var(--primary);
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  .priority-block .time-tag {
+    background: var(--accent);
+  }
+
+  section.card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 18px;
+  }
+  .card-header {
+    background: var(--primary);
+    color: white;
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.02rem;
+    user-select: none;
+    gap: 10px;
+  }
+  .card-header.priority {
+    background: var(--accent);
+  }
+  .card-header .badge {
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    white-space: nowrap;
+  }
+  .card-header .arrow {
+    transition: transform 0.2s ease;
+    font-size: 0.8rem;
+  }
+  .card-header.collapsed .arrow {
+    transform: rotate(-90deg);
+  }
+  .card-body {
+    padding: 14px 18px;
+  }
+  .card-body.collapsed {
+    display: none;
+  }
+  .card-subtitle {
+    font-size: 0.85rem;
+    color: #666;
+    margin: -4px 0 10px 0;
+    font-style: italic;
+  }
+  ul.check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul.check-list li {
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.2s ease;
+    border-radius: 6px;
+  }
+  ul.check-list li:last-child {
+    border-bottom: none;
+  }
+  ul.check-list li:hover {
+    background: #f9fafc;
+  }
+  ul.check-list li.checked label {
+    text-decoration: line-through;
+    color: #999;
+  }
+  ul.check-list li.checked {
+    background: #f1f8f1;
+  }
+  ul.check-list input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--done);
+    cursor: pointer;
+  }
+  ul.check-list label {
+    cursor: pointer;
+    line-height: 1.4;
+    font-size: 0.96rem;
+  }
+  .star { color: var(--accent); font-weight: bold; }
+  ul.note-list {
+    margin: 6px 0 16px 0;
+    padding-left: 22px;
+  }
+  ul.note-list li {
+    margin-bottom: 6px;
+    font-size: 0.94rem;
+    color: #444;
+  }
+  ul.note-list:last-child {
+    margin-bottom: 0;
+  }
+  .messages-box {
+    background: #eef3fb;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 6px;
+  }
+  .messages-box ul {
+    margin: 8px 0 0 0;
+    padding-left: 22px;
+  }
+  .messages-box li {
+    margin-bottom: 6px;
+    font-style: italic;
+    color: var(--primary);
+  }
+  footer {
+    text-align: center;
+    color: #888;
+    font-size: 0.8rem;
+    margin-top: 30px;
+  }
+  .reset-btn {
+    display: block;
+    margin: 24px auto 0 auto;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .reset-btn:hover {
+    background: #14305a;
+  }
+
+  /* Tabs */
+  .tabs {
+    max-width: 900px;
+    margin: 16px auto 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+  .tab-btn:hover {
+    background: rgba(255,255,255,0.25);
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .tab-content {
+    display: none;
+  }
+  .tab-content.active {
+    display: block;
+  }
+
+  /* Reels tab */
+  .reel-block {
+    margin-bottom: 18px;
+  }
+  .reel-block:last-child {
+    margin-bottom: 0;
+  }
+  .reel-block h3 {
+    margin: 0 0 8px 0;
+    color: var(--primary);
+    font-size: 1rem;
+  }
+  .reel-block p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  ol.script-list {
+    margin: 0;
+    padding-left: 22px;
+  }
+  ol.script-list li {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  ol.script-list li:last-child {
+    margin-bottom: 0;
+  }
+  .dialogue {
+    display: inline-block;
+    background: #eef3fb;
+    border-left: 3px solid var(--primary);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin: 2px 0;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 Cronograma de Cubrimiento - Play Time</h1>
+  <p>FIMLM x City Park — Comunicaciones</p>
+  <div class="progress-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">0 / 0 completado</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('cronograma', this)">📅 Cronograma</button>
+    <button class="tab-btn" onclick="showTab('reels', this)">🎥 Reels</button>
+  </div>
+</header>
+
+<main>
+
+<div id="tab-cronograma" class="tab-content active">
+
+  <div class="priority-banner">
+    <strong>Enfoque clave:</strong> No solo grabar actividades, grabar <strong>emociones</strong>.
+    Historia de "primeras veces", dignidad y amor expresado por primera vez.
+    Los ítems marcados con <span class="star">★</span> son tus prioridades del día.
+  </div>
+
+  <div class="timeline">
+
+    <!-- BLOQUE 1: 7:00 AM -->
+    <div class="block">
+      <div class="time-tag">7:00 AM</div>
+      <section class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <span>🛠️ Llegada del equipo y montaje (7:00 - 8:00 AM)</span>
+          <span class="badge" data-group="b1">0/7</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subtitle">Antes de que lleguen las familias: dejar todo listo y aprovechar para grabar el "antes" del evento.</div>
+          <ul class="check-list" data-group="b1">
+            <li><input type="checkbox" id="b1-1"><label for="b1-1">Ubicar y dejar listo el pendón/banner de la FIMLM (definir punto fijo para entrevistas)</label></li>
+            <li><input type="checkbox" id="b1-2"><label for="b1-2">Probar audio: micrófono de mano (reel) y solapa/micrófono (YouTube)</label></li>
+            <li><input type="checkbox" id="b1-3"><label for="b1-3">Revisar batería y memoria de cámaras/celulares</label></li>
+            <li><input type="checkbox" id="b1-4"><label for="b1-4">Tomas del lugar vacío: parque, salón del taller, decoración, pendones (planos generales)</label></li>
+            <li><input type="checkbox" id="b1-5"><label for="b1-5">Voluntarios organizando/preparando todo (con camiseta de la Fundación)</label></li>
+            <li><input type="checkbox" id="b1-6"><label for="b1-6">Definir quién cubre vertical (reel) y quién horizontal (YouTube)</label></li>
+            <li><input type="checkbox" id="b1-7"><label for="b1-7">Definir las 2-3 historias/familias a seguir durante el día (si hay info previa del coordinador)</label></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 2: 8:00 AM - LLEGADA -->
+    <div class="block">
+      <div class="time-tag">8:00 AM</div>
+      <section class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <span>🚪 Llegada de familias al parque (8:00 AM)</span>
+          <span class="badge" data-group="b2">0/6</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subtitle">Momento de "Expectativa". Captar las primeras reacciones al entrar.</div>
+          <ul class="check-list" data-group="b2">
+            <li><input type="checkbox" id="b2-1"><label for="b2-1">Llegada/ingreso de las familias al parque (plano general de entrada)</label></li>
+            <li><input type="checkbox" id="b2-2"><label for="b2-2">Rostros de los niños: curiosidad, emoción, nervios al entrar</label></li>
+            <li><input type="checkbox" id="b2-3"><label for="b2-3">Padres acompañando (protección, ilusión)</label></li>
+            <li><input type="checkbox" id="b2-4"><label for="b2-4">Detalles: manos, miradas, abrazos al llegar</label></li>
+            <li><input type="checkbox" id="b2-5"><label for="b2-5">Entrevista rápida a niños: "¿Es tu primera vez en un lugar así? ¿Qué es lo que más te emociona?"</label></li>
+            <li><input type="checkbox" id="b2-6"><label for="b2-6">Entrevista rápida a padres: "¿Qué significa para usted traer hoy a su hijo aquí?"</label></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 3: 8:00 - 9:00 TALLER -->
+    <div class="block priority-block">
+      <div class="time-tag">8:00 - 9:00 AM</div>
+      <section class="card">
+        <div class="card-header priority" onclick="toggleCard(this)">
+          <span>💌 Taller "Cartas de Amor" en el salón (~30 min, salida máx. 9:00 AM)</span>
+          <span class="badge" data-group="b3">0/12</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subtitle">★ MOMENTO MÁS IMPORTANTE DEL DÍA. Aquí están 3 de tus 5 prioridades. Llegar antes que las familias para ubicar cámaras sin estorbar.</div>
+          <ul class="check-list" data-group="b3">
+            <li><input type="checkbox" id="b3-0"><label for="b3-0">Llegar al salón ANTES que las familias, ubicar cámaras (general + detalle) sin invadir el espacio</label></li>
+            <li><input type="checkbox" id="b3-1"><label for="b3-1">Desplazamiento de las familias hacia el salón del taller</label></li>
+            <li><input type="checkbox" id="b3-2"><label for="b3-2">Planos generales: niños y padres escribiendo cartas</label></li>
+            <li><input type="checkbox" id="b3-3"><label for="b3-3">Padres reflexionando (planos cerrados)</label></li>
+            <li><input type="checkbox" id="b3-4"><label for="b3-4">Silencios y miradas profundas (muy importantes para edición)</label></li>
+            <li><input type="checkbox" id="b3-5"><label for="b3-5">Momento en que se leen las cartas en voz alta</label></li>
+            <li><input type="checkbox" id="b3-6"><label for="b3-6">Reacciones: lágrimas, sonrisas, abrazos</label></li>
+            <li><input type="checkbox" id="b3-7"><label for="b3-7"><span class="star">★ PRIORIDAD 5:</span> Momento grupal "Gracias profesora María Luisa" — toma general + planos cerrados de reacciones</label></li>
+            <li><input type="checkbox" id="b3-8"><label for="b3-8"><span class="star">★ PRIORIDAD 4:</span> Grabar varios mensajes de agradecimiento a la Dra. María Luisa (niños y padres, varios testimonios cortos)</label></li>
+            <li><input type="checkbox" id="b3-9"><label for="b3-9"><span class="star">★ PRIORIDAD 1:</span> Video de agradecimiento a la Fundación Internacional María Luisa de Moreno (espontáneo, con pendón al fondo)</label></li>
+            <li><input type="checkbox" id="b3-10"><label for="b3-10">Entrevistas: "¿Qué le escribiste a tu mamá/papá?" / "¿Qué sentiste al escuchar a tu hijo? ¿Le habías dicho antes esas palabras?"</label></li>
+            <li><input type="checkbox" id="b3-11"><label for="b3-11">Niños recibiendo el refrigerio (cierre del taller, salida del salón)</label></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 4: 9:00 - 11:30 PARQUE -->
+    <div class="block priority-block">
+      <div class="time-tag">9:00 - 11:30 AM</div>
+      <section class="card">
+        <div class="card-header priority" onclick="toggleCard(this)">
+          <span>🎡 Tiempo libre en el parque (2.5 horas)</span>
+          <span class="badge" data-group="b4">0/10</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subtitle">Bloque más largo: distribuir el tiempo para no perder ninguna prioridad. Recomendación de orden abajo.</div>
+          <ul class="check-list" data-group="b4">
+            <li><input type="checkbox" id="b4-0"><label for="b4-0"><strong>9:00-9:15</strong> — Salida del salón hacia el parque: niños emocionados corriendo/caminando hacia las atracciones</label></li>
+            <li><input type="checkbox" id="b4-1"><label for="b4-1"><strong>9:15-10:00</strong> — Primer contacto con juegos mecánicos: reacciones espontáneas (risa, sorpresa, miedo)</label></li>
+            <li><input type="checkbox" id="b4-2"><label for="b4-2">Padres observando o participando en los juegos</label></li>
+            <li><input type="checkbox" id="b4-3"><label for="b4-3">Frases espontáneas: "¡Nunca había subido a esto!", "Mira, mamá", risas compartidas</label></li>
+            <li><input type="checkbox" id="b4-4"><label for="b4-4"><strong>10:00-10:45</strong> — <span class="star">★ PRIORIDAD 3:</span> Video de integración y diálogo familiar — padres e hijos compartiendo, juegos en familia, abrazos espontáneos</label></li>
+            <li><input type="checkbox" id="b4-5"><label for="b4-5">Entrevista familiar: "¿Qué significó esta experiencia para su familia?" / "¿Qué cambió hoy en su familia?"</label></li>
+            <li><input type="checkbox" id="b4-6"><label for="b4-6">Planos generales del entorno (magnitud del lugar) y planos en movimiento (dinamismo de los juegos)</label></li>
+            <li><input type="checkbox" id="b4-7"><label for="b4-7">Identificar 2-3 "estaciones" clave (ej: barco pirata = valentía, escalada = perseverancia) — antes/durante/después</label></li>
+            <li><input type="checkbox" id="b4-8"><label for="b4-8"><strong>~10:45-11:00</strong> — <span class="star">★ PRIORIDAD 2:</span> Fotografía grupal (todos los niños y familias, voluntarios a los lados, con y sin voluntarios, pendón al fondo)</label></li>
+            <li><input type="checkbox" id="b4-9"><label for="b4-9"><strong>11:00-11:30</strong> — Entrevistas finales: Coordinador FIMLM (¿quiénes son los niños beneficiados y de qué lugares?) y Representante City Park (¿qué atracciones disfrutan los niños?)</label></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 5: 11:30 CIERRE -->
+    <div class="block">
+      <div class="time-tag">11:30 AM</div>
+      <section class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+          <span>👋 Cierre del evento (11:30 AM)</span>
+          <span class="badge" data-group="b5">0/6</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subtitle">Momento de "Transformación". Captar el contraste con la llegada de la mañana.</div>
+          <ul class="check-list" data-group="b5">
+            <li><input type="checkbox" id="b5-1"><label for="b5-1">Familias abrazándose</label></li>
+            <li><input type="checkbox" id="b5-2"><label for="b5-2">Despedidas (familias y voluntarios)</label></li>
+            <li><input type="checkbox" id="b5-3"><label for="b5-3">Rostros después de la experiencia (contraste con la llegada)</label></li>
+            <li><input type="checkbox" id="b5-4"><label for="b5-4">Niños y padres caminando juntos hacia la salida</label></li>
+            <li><input type="checkbox" id="b5-5"><label for="b5-5">Entrevista final a niños/padres: "¿Qué se llevan de este día?"</label></li>
+            <li><input type="checkbox" id="b5-6"><label for="b5-6">(Si aplica) Entrevista al psicólogo sobre la metodología del taller</label></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+  </div> <!-- end timeline -->
+
+  <!-- TÉCNICOS -->
+  <section class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <span>📸 Recomendaciones técnicas (aplican todo el día)</span>
+      <span class="badge">info</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <strong>General</strong>
+      <ul class="note-list">
+        <li>Tomas mínimo de 30 segundos cada una, distintos ángulos</li>
+        <li>Evitar tomas de espaldas o que no se vea la acción</li>
+        <li>Grabar vertical (reels) y horizontal (YouTube)</li>
+        <li>Pendón/logo FIMLM o voluntarios con camiseta visibles al fondo</li>
+        <li>Más de 50 tomas de apoyo por minuto de edición (idealmente)</li>
+      </ul>
+      <strong>Fotografías</strong>
+      <ul class="note-list">
+        <li>Ley de tercios, sin contraluz</li>
+        <li>Protagonistas = niños (no voluntarios)</li>
+        <li>Fotos con y sin voluntarios</li>
+        <li>Voluntarios en foto grupal van a los lados</li>
+      </ul>
+      <strong>Entrevistas</strong>
+      <ul class="note-list">
+        <li>Modo "no reportero": solo el entrevistado en cámara</li>
+        <li>Pedir que retomen la pregunta en la respuesta</li>
+        <li>Reel: micrófono en mano / YouTube: micrófono escondido o solapa</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MENSAJES CLAVE -->
+  <section class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <span>🎤 Mensajes clave a tener en mente</span>
+      <span class="badge">guía</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="messages-box">
+        <ul>
+          <li>"Las primeras veces marcan la vida"</li>
+          <li>"El amor también se aprende y se expresa"</li>
+          <li>"Pequeños momentos pueden transformar familias"</li>
+          <li>"La inclusión también es emocional, no solo social"</li>
+          <li>"Los sueños también enseñan"</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <button class="reset-btn" onclick="resetAll()">🔄 Reiniciar checklist</button>
+
+  <footer>
+    Cronograma generado a partir del horario real del evento + Guía de Cubrimiento CityPark 2026 + Plan de Contenido Audiovisual (FIMLM).<br>
+    El progreso se guarda automáticamente en este navegador.
+  </footer>
+
+</div> <!-- end tab-cronograma -->
+
+<div id="tab-reels" class="tab-content">
+
+  <div class="priority-banner">
+    <strong>Recordatorio:</strong> Hoy solo se cubre <strong>una jornada</strong>, así que el material de hoy
+    debe servir para construir el <strong>Reel 1</strong> completo y dejar grabado el <strong>cierre/gancho</strong>
+    que conecta con el Reel 2 (segunda jornada en Premium Plaza).
+    Concepto general de campaña: <em>"Los sueños también enseñan"</em>.
+  </div>
+
+  <!-- REEL 1 -->
+  <section class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <span>🎬 REEL 1 — "Hoy se cumple un sueño"</span>
+      <span class="badge">jornada de hoy</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+
+      <div class="reel-block">
+        <h3>Concepto</h3>
+        <p>Para muchos niños, ir a un parque de diversiones es un sueño lejano. Hoy ese sueño se cumple gracias a
+        la alianza FIMLM x City Park. El reel debe mostrar: <strong>el anhelo</strong>, <strong>la integración familiar</strong>
+        y <strong>el amor expresado por primera vez</strong> (taller de cartas).</p>
+      </div>
+
+      <div class="reel-block">
+        <h3>Guion / estructura sugerida (escena por escena)</h3>
+        <ol class="script-list">
+          <li>
+            <strong>HOOK (0-3 seg) — Antes de empezar a grabar el día</strong><br>
+            Opción A: Niño emocionado mirando el parque desde la entrada, voz en off o texto en pantalla:
+            <em>"Hoy voy a vivir algo que nunca había vivido..."</em><br>
+            Opción B (hook de pregunta): Acercarse a 2-3 niños en la fila/entrada y preguntar:
+            <em>"¿Cuál es el juego que más te gustaría probar?"</em> — captar respuestas rápidas y espontáneas.
+          </li>
+          <li>
+            <strong>EL ANHELO / LLEGADA (3-8 seg)</strong><br>
+            Montaje rápido: familias llegando, rostros de curiosidad/emoción, padres acompañando, detalles de manos y miradas.<br>
+            Texto en pantalla sugerido: <em>"Para muchos niños, este momento es un sueño que esperaron por años."</em>
+          </li>
+          <li>
+            <strong>EL TALLER - CARTAS DE AMOR (8-15 seg)</strong><br>
+            Mostrar brevemente: niños escribiendo cartas, momento en que se leen, reacciones (abrazos, lágrimas).<br>
+            Si se logra, incluir un fragmento muy corto (2-3 seg) del momento grupal "Gracias profesora María Luisa".<br>
+            Texto en pantalla: <em>"Antes de la diversión, un espacio para decir lo que el corazón guarda."</em>
+          </li>
+          <li>
+            <strong>LA DIVERSIÓN / EL PARQUE (15-25 seg)</strong><br>
+            Montaje dinámico de juegos: primer contacto, reacciones (risas, sorpresa, miedo), frases espontáneas
+            como "¡Nunca había subido a esto!" o "Mira, mamá".<br>
+            Incluir tomas de integración familiar: padres participando o animando a sus hijos.
+          </li>
+          <li>
+            <strong>TESTIMONIO CORTO (25-28 seg)</strong><br>
+            Un fragmento de 2-3 segundos de un niño o padre respondiendo:
+            <em>"¿Qué se lleva de este día?"</em> o <em>"¿Qué cambió hoy en su familia?"</em>
+          </li>
+          <li>
+            <strong>CIERRE / GANCHO PARA REEL 2 (28-30 seg)</strong><br>
+            Dos niños conversando al final del día:<br>
+            <span class="dialogue">Niño 1: "¡Amigoooooo, qué bonita experiencia!"</span><br>
+            <span class="dialogue">Niño 2: "¡Siiii! Y mira lo que nos llegó..."</span><br>
+            El segundo niño muestra una caja/sobre cerrado y dice:<br>
+            <span class="dialogue">Niño 2: "Porque esta historia no termina aquí... la diversión continuará."</span><br>
+            Acercar la caja/sobre a la cámara hasta tapar completamente el lente. Fin del video (pantalla negra).
+          </li>
+        </ol>
+      </div>
+
+      <div class="reel-block">
+        <h3>Tomas imprescindibles para armar este reel</h3>
+        <ul class="note-list">
+          <li>Llegada de familias (planos generales y detalles: manos, miradas, abrazos)</li>
+          <li>Entrevista corta a 1-2 niños en la entrada: "¿Es tu primera vez aquí? ¿Qué es lo que más te emociona?"</li>
+          <li>Taller de cartas: niños escribiendo, lectura de cartas, reacciones</li>
+          <li>Fragmento del momento grupal "Gracias profesora María Luisa"</li>
+          <li>Montaje de juegos: reacciones espontáneas, frases tipo "Mira, mamá"</li>
+          <li>Padres e hijos compartiendo en el parque (integración familiar)</li>
+          <li>Testimonio final de niño/padre: "¿Qué se llevan de este día?"</li>
+          <li>Escena de cierre con 2 niños y la caja/sobre sorpresa (gancho para Reel 2) — coordinar con 2 niños dispuestos a actuar esta mini-escena al final del evento</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REEL 2 -->
+  <section class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <span>🎬 REEL 2 — "La sorpresa continúa" (próxima jornada - Premium Plaza)</span>
+      <span class="badge">próxima jornada</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+
+      <div class="reel-block">
+        <h3>Concepto</h3>
+        <p>Este reel se grabará en la <strong>segunda jornada</strong> (Premium Plaza), pero su gancho de apertura
+        depende del material que grabes <strong>hoy</strong> (la escena de la caja/sobre con los 2 niños).
+        El Reel 2 retoma esa narrativa y presenta el nuevo evento.</p>
+      </div>
+
+      <div class="reel-block">
+        <h3>Guion / estructura sugerida</h3>
+        <ol class="script-list">
+          <li>
+            <strong>APERTURA — continuidad del Reel 1</strong><br>
+            El video inicia exactamente donde terminó el Reel 1: pantalla cubierta por la caja/sobre.
+            Un nuevo niño retira lentamente el objeto del lente, revelando la nueva escena (nuevo escenario, nuevos amigos).<br>
+            <span class="dialogue">Niño: "¡Amiguitos, miren!"</span><br>
+            <span class="dialogue">Niño: "¡Nos acaba de llegar un regalo!"</span>
+          </li>
+          <li>
+            <strong>REVELACIÓN DEL MENSAJE</strong><br>
+            Al abrir la caja/sobre, aparece un mensaje que da inicio a la nueva experiencia. Personalizar con los datos
+            del próximo evento, ejemplo:<br>
+            <em>"La FIMLM y City Park les dan la bienvenida a una nueva jornada de diversión en Premium Plaza."</em><br>
+            Mostrar datos clave: fundación, actores, lugar, fecha.
+          </li>
+          <li>
+            <strong>DESARROLLO (a grabar en la próxima jornada)</strong><br>
+            Repetir la misma estructura narrativa: anhelo/llegada → integración familiar → valores/taller → diversión → testimonio.
+          </li>
+        </ol>
+      </div>
+
+      <div class="reel-block">
+        <h3>Qué dejar preparado HOY para el Reel 2</h3>
+        <ul class="note-list">
+          <li>Grabar la escena de cierre con los 2 niños y la caja/sobre (ver Reel 1, última escena) — esta MISMA toma es la que abre el Reel 2</li>
+          <li>Si es posible, grabar una segunda toma de seguridad de esa escena por si se necesita reutilizar o regrabar</li>
+          <li>Anotar nombres de los 2 niños que participan en la escena, por si se requiere continuidad de personajes en la próxima jornada</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TIPS GENERALES REELS -->
+  <section class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <span>💡 Tips generales para ambos reels</span>
+      <span class="badge">info</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <ul class="note-list">
+        <li>Formato vertical (9:16), pensado para Instagram/TikTok</li>
+        <li>Entrevistas con micrófono en la mano (formato informal)</li>
+        <li>Buscar frases espontáneas reales, no forzadas — mejor capturar de más y elegir en edición</li>
+        <li>Cada toma de apoyo: mínimo 30 segundos, distintos ángulos</li>
+        <li>Mensajes clave a reforzar: "Las primeras veces marcan la vida", "El amor también se aprende y se expresa", "Pequeños momentos pueden transformar familias"</li>
+        <li>Siempre que se pueda, dejar ver el pendón/logo de la FIMLM en el fondo de las escenas</li>
+      </ul>
+    </div>
+  </section>
+
+</div> <!-- end tab-reels -->
+
+</main>
+
+<script>
+  const STORAGE_KEY = 'playtime-checklist-v2';
+
+  function saveState() {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const state = {};
+    checkboxes.forEach(cb => state[cb.id] = cb.checked);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadState() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const state = JSON.parse(saved);
+    Object.keys(state).forEach(id => {
+      const cb = document.getElementById(id);
+      if (cb) cb.checked = state[id];
+    });
+  }
+
+  function updateUI() {
+    document.querySelectorAll('ul.check-list li').forEach(li => {
+      const cb = li.querySelector('input[type="checkbox"]');
+      li.classList.toggle('checked', cb.checked);
+    });
+
+    const groups = {};
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      const group = cb.closest('ul').dataset.group;
+      if (!groups[group]) groups[group] = { total: 0, checked: 0 };
+      groups[group].total++;
+      if (cb.checked) groups[group].checked++;
+    });
+    Object.keys(groups).forEach(group => {
+      document.querySelectorAll(`.badge[data-group="${group}"]`).forEach(badge => {
+        badge.textContent = `${groups[group].checked}/${groups[group].total}`;
+      });
+    });
+
+    const all = document.querySelectorAll('input[type="checkbox"]');
+    const checkedCount = Array.from(all).filter(cb => cb.checked).length;
+    const total = all.length;
+    const pct = total ? Math.round((checkedCount / total) * 100) : 0;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${checkedCount} / ${total} completado (${pct}%)`;
+  }
+
+  function toggleCard(header) {
+    header.classList.toggle('collapsed');
+    const body = header.nextElementSibling;
+    body.classList.toggle('collapsed');
+  }
+
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function resetAll() {
+    if (!confirm('¿Seguro que quieres reiniciar todo el checklist?')) return;
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    saveState();
+    updateUI();
+  }
+
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      saveState();
+      updateUI();
+    });
+  });
+
+  loadState();
+  updateUI();
+</script>
+
+</body>
+</html>
